@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Account System</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      position: relative;
+      transition: background 0.3s ease;
+    }
+
+    .container {
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.2);
+      width: 350px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .container h2 {
+      margin-bottom: 5px;
+      color: #333;
+    }
+
+    .container p {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      color: #333;
+      font-size: 14px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+      outline: none;
+      border-color: #6a1b9a;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .remember input {
+      margin-right: 8px;
+    }
+
+    .btn,
+    input[type="submit"] {
+      background: linear-gradient(135deg, #6a1b9a, #8e24aa);
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    .btn:hover,
+    input[type="submit"]:hover {
+      background: linear-gradient(135deg, #8e24aa, #6a1b9a);
+    }
+
+    .links {
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .links a {
+      color: #6a1b9a;
+      text-decoration: none;
+      margin: 0 5px;
+      cursor: pointer;
+    }
+
+    .links a:hover {
+      color: #8e24aa;
+      text-decoration: underline;
+    }
+
+    .social-login p {
+      margin-bottom: 10px;
+      color: #666;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      background-color: #f8f9fa;
+      border: 1px solid #ddd;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      color: #333;
+      text-decoration: none;
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .icon-btn.facebook:hover { background-color: #1877f2; color: white; }
+    .icon-btn.twitter:hover { background-color: #1da1f2; color: white; }
+    .icon-btn.google:hover { background-color: #ea4335; color: white; }
+    .icon-btn.instagram:hover { background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%); color: white; }
+
+    .bottom-buttons {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 15px;
+    }
+
+    .bg-btn {
+      background: linear-gradient(135deg, #e53e3e, #ff6b6b);
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .bg-btn:hover {
+      background: linear-gradient(135deg, #ff6b6b, #e53e3e);
+      transform: translateY(-1px);
+    }
+
+    .back-btn {
+      background-color: rgba(255, 255, 255, 0.9);
+      color: #2d3748;
+      border: 1px solid #ddd;
+      padding: 12px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .back-btn:hover {
+      background-color: white;
+      transform: translateY(-1px);
+    }
+
+    /* Page navigation using CSS only */
+    .page-nav {
+      display: none;
+    }
+
+    .page {
+      display: none;
+    }
+
+    /* Show login page by default */
+    #nav-login:checked ~ .container #loginPage,
+    #nav-create:checked ~ .container #createPage,
+    #nav-forgot:checked ~ .container #forgotPage {
+      display: block;
+    }
+
+    /* Default to login page when no radio is checked */
+    .container #loginPage {
+      display: block;
+    }
+
+    /* Hide login page when other pages are selected */
+    #nav-create:checked ~ .container #loginPage,
+    #nav-forgot:checked ~ .container #loginPage {
+      display: none;
+    }
+
+    .success-message {
+      background-color: #d4edda;
+      color: #155724;
+      padding: 10px;
+      border-radius: 5px;
+      margin-bottom: 15px;
+      border: 1px solid #c3e6cb;
+      font-size: 14px;
+    }
+
+    /* Background variations */
+    body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    #bg-1:checked ~ body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    #bg-2:checked ~ body { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+    #bg-3:checked ~ body { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+    #bg-4:checked ~ body { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+    #bg-5:checked ~ body { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+    #bg-6:checked ~ body { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); }
+    #bg-7:checked ~ body { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); }
+
+    /* Password strength indicator */
+    .password-requirements {
+      font-size: 12px;
+      color: #666;
+      margin-top: 5px;
+      text-align: left;
+    }
+
+    .password-requirements ul {
+      margin: 5px 0;
+      padding-left: 15px;
+    }
+
+    .password-requirements li {
+      margin: 2px 0;
+    }
+
+    /* Form validation styles */
+    input:invalid {
+      border-color: #e53e3e;
+    }
+
+    input:valid {
+      border-color: #10b981;
+    }
+  </style>
+</head>
+<body>
+  <!-- Hidden radio buttons for page navigation -->
+  <input type="radio" name="page" id="nav-login" class="page-nav" checked>
+  <input type="radio" name="page" id="nav-create" class="page-nav">
+  <input type="radio" name="page" id="nav-forgot" class="page-nav">
+
+  <!-- Hidden radio buttons for background changes -->
+  <input type="radio" name="background" id="bg-1" class="page-nav" checked>
+  <input type="radio" name="background" id="bg-2" class="page-nav">
+  <input type="radio" name="background" id="bg-3" class="page-nav">
+  <input type="radio" name="background" id="bg-4" class="page-nav">
+  <input type="radio" name="background" id="bg-5" class="page-nav">
+  <input type="radio" name="background" id="bg-6" class="page-nav">
+  <input type="radio" name="background" id="bg-7" class="page-nav">
+
+  <div class="container">
+    <!-- Login Page -->
+    <div id="loginPage" class="page">
+      <h2>Account Login</h2>
+      <p>Sign In to your account</p>
+      
+      <form method="post" action="#login">
+        <div class="form-group">
+          <input type="text" name="username" placeholder="Username or Email" required />
+        </div>
+        
+        <div class="form-group">
+          <input type="password" name="password" placeholder="Password" required />
+        </div>
+
+        <div class="remember">
+          <input type="checkbox" id="remember" name="remember" />
+          <label for="remember">Remember me</label>
+        </div>
+
+        <input type="submit" value="Sign in" />
+      </form>
+
+      <div class="links">
+        <label for="nav-forgot" style="color: #6a1b9a; cursor: pointer;">Forgot password?</label>
+        <label for="nav-create" style="color: #6a1b9a; cursor: pointer;">Create a new account</label>
+      </div>
+
+      <div class="social-login">
+        <p>Login with</p>
+        <div class="social-icons">
+          <a href="https://www.facebook.com/login" target="_blank" class="icon-btn facebook">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="https://twitter.com/login" target="_blank" class="icon-btn twitter">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="https://accounts.google.com" target="_blank" class="icon-btn google">
+            <i class="fab fa-google"></i>
+          </a>
+          <a href="https://www.instagram.com/accounts/login/" target="_blank" class="icon-btn instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Create Account Page -->
+    <div id="createPage" class="page">
+      <h2>Create Account</h2>
+      <p>Join us today! It's free and easy.</p>
+      
+      <form method="post" action="#register">
+        <div class="form-group">
+          <label for="createFullName">Full Name</label>
+          <input type="text" id="createFullName" name="fullname" placeholder="Enter your full name" required />
+        </div>
+        
+        <div class="form-group">
+          <label for="createEmail">Email Address</label>
+          <input type="email" id="createEmail" name="email" placeholder="Enter your email" required />
+        </div>
+        
+        <div class="form-group">
+          <label for="createUsername">Username</label>
+          <input type="text" id="createUsername" name="username" placeholder="Choose a username" required />
+        </div>
+        
+        <div class="form-group">
+          <label for="createPassword">Password</label>
+          <input type="password" id="createPassword" name="password" placeholder="Create a password" required minlength="8" />
+          <div class="password-requirements">
+            <strong>Password should contain:</strong>
+            <ul>
+              <li>At least 8 characters</li>
+              <li>Upper and lowercase letters</li>
+              <li>At least one number</li>
+              <li>At least one special character</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" name="confirmpassword" placeholder="Confirm your password" required />
+        </div>
+
+        <div class="remember">
+          <input type="checkbox" id="agreeTerms" name="agree" required />
+          <label for="agreeTerms">I agree to the Terms of Service and Privacy Policy</label>
+        </div>
+
+        <input type="submit" value="Create Account" />
+      </form>
+
+      <div class="links">
+        <label for="nav-login" style="color: #6a1b9a; cursor: pointer;">Already have an account? Sign in</label>
+      </div>
+
+      <div class="social-login">
+        <p>Or sign up with</p>
+        <div class="social-icons">
+          <a href="https://www.facebook.com/login" target="_blank" class="icon-btn facebook">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="https://twitter.com/login" target="_blank" class="icon-btn twitter">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="https://accounts.google.com" target="_blank" class="icon-btn google">
+            <i class="fab fa-google"></i>
+          </a>
+          <a href="https://www.instagram.com/accounts/login/" target="_blank" class="icon-btn instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Forgot Password Page -->
+    <div id="forgotPage" class="page">
+      <h2>Reset Password</h2>
+      <p>Enter your email address and we'll send you a link to reset your password.</p>
+      
+      <form method="post" action="#reset">
+        <div class="form-group">
+          <label for="forgotEmail">Email Address</label>
+          <input type="email" id="forgotEmail" name="email" placeholder="Enter your email address" required />
+        </div>
+
+        <input type="submit" value="Send Reset Link" />
+      </form>
+
+      <div class="links">
+        <label for="nav-login" style="color: #6a1b9a; cursor: pointer;">Remember your password? Sign in</label>
+        <label for="nav-create" style="color: #6a1b9a; cursor: pointer;">Don't have an account? Sign up</label>
+      </div>
+
+      <div class="social-login">
+        <p>Or continue with</p>
+        <div class="social-icons">
+          <a href="https://www.facebook.com/login" target="_blank" class="icon-btn facebook">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="https://twitter.com/login" target="_blank" class="icon-btn twitter">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="https://accounts.google.com" target="_blank" class="icon-btn google">
+            <i class="fab fa-google"></i>
+          </a>
+          <a href="https://www.instagram.com/accounts/login/" target="_blank" class="icon-btn instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom buttons -->
+  <div class="bottom-buttons">
+    <label for="bg-2" class="bg-btn">
+      <i class="fas fa-image"></i> Background
+    </label>
+    <label for="nav-login" class="back-btn">
+      <i class="fas fa-arrow-left"></i> Back
+    </label>
+  </div>
+</body>
+</html>
